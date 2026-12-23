@@ -7,10 +7,13 @@ import type { Destination, OrderType } from "@/lib/types";
 
 export function PriceEstimator() {
   const [destination, setDestination] = useState<Destination>("UK");
-  const [orderType, setOrderType] = useState<OrderType>("both");
-  const [itemValue, setItemValue] = useState<number>(80);
+  const [mode, setMode] = useState<"pickup" | "buy">("buy");
+  const [addPickup, setAddPickup] = useState<boolean>(false);
+  const [itemValue, setItemValue] = useState<number>(50);
   const [weightKg, setWeightKg] = useState<number>(2);
   const [isGift, setIsGift] = useState<boolean>(false);
+
+  const orderType: OrderType = mode === "pickup" ? "pickup" : addPickup ? "both" : "buy";
 
   const est = estimateLandedPrice({
     destination,
@@ -31,7 +34,7 @@ export function PriceEstimator() {
             Quick landed-cost estimator
           </h3>
           <p className="text-xs text-[#526A70]">
-            Rough guide before we confirm exact shop prices &amp; consolidator rates.
+            Rough guide before we confirm exact shop prices and carrier rates.
           </p>
         </div>
       </div>
@@ -57,54 +60,84 @@ export function PriceEstimator() {
 
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-[#526A70] mb-1.5">
-              Service type
+              What do you need?
             </label>
-            <div className="grid grid-cols-3 gap-2">
-              {(
-                [
-                  { id: "pickup", label: "Pick it up" },
-                  { id: "buy", label: "Buy for me" },
-                  { id: "both", label: "Both" },
-                ] as { id: OrderType; label: string }[]
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setOrderType(t.id)}
-                  className={`py-2 px-2.5 rounded-xl text-sm font-medium border transition-colors ${
-                    orderType === t.id
-                      ? "bg-[#FFD8C2] text-[#0F4C5C] border-[#0F4C5C]/30 font-semibold"
-                      : "bg-[#FFFBF8] text-[#132A30] border-[#0F4C5C]/15"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setMode("pickup")}
+                className={`py-2.5 px-3 rounded-xl text-sm font-medium border transition-colors ${
+                  mode === "pickup"
+                    ? "bg-[#FFD8C2] text-[#0F4C5C] border-[#0F4C5C]/30 font-semibold"
+                    : "bg-[#FFFBF8] text-[#132A30] border-[#0F4C5C]/15"
+                }`}
+              >
+                Pick up from home
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("buy")}
+                className={`py-2.5 px-3 rounded-xl text-sm font-medium border transition-colors ${
+                  mode === "buy"
+                    ? "bg-[#FFD8C2] text-[#0F4C5C] border-[#0F4C5C]/30 font-semibold"
+                    : "bg-[#FFFBF8] text-[#132A30] border-[#0F4C5C]/15"
+                }`}
+              >
+                Buy &amp; ship for me
+              </button>
             </div>
+
+            {mode === "buy" && (
+              <label className="mt-2.5 flex items-center gap-2 text-xs font-medium text-[#0F4C5C] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={addPickup}
+                  onChange={(e) => setAddPickup(e.target.checked)}
+                  className="rounded accent-[#FF5A36] w-4 h-4"
+                />
+                Also add a home pickup (+{formatMoney(6 * (est.currency === "GBP" ? 0.79 : est.currency === "CAD" ? 1.38 : est.currency === "EUR" ? 0.92 : est.currency === "AUD" ? 1.54 : 1), est.currency)})
+              </label>
+            )}
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-semibold text-[#526A70] mb-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#526A70] mb-1.5">
               <span>
-                {orderType === "pickup" ? "Declared contents value" : "Estimated item value"} ({est.currency})
+                {mode === "pickup" ? "Declared value for customs" : "Items at shop cost"} ({est.currency})
               </span>
-              <span className="text-[#0F4C5C]">{formatMoney(itemValue, est.currency)}</span>
+              <div className="flex items-center gap-1">
+                <span className="text-[#0F4C5C] font-semibold">{est.symbol}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={2000}
+                  step={5}
+                  value={itemValue}
+                  onChange={(e) => setItemValue(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-20 rounded-lg border border-[#0F4C5C]/20 bg-[#FFFBF8] px-2 py-1 text-right text-sm font-bold text-[#0F4C5C] focus:outline-none focus:border-[#0F4C5C]"
+                />
+              </div>
             </div>
             <input
               type="range"
-              min={15}
-              max={400}
+              min={0}
+              max={500}
               step={5}
-              value={itemValue}
+              value={Math.min(500, itemValue)}
               onChange={(e) => setItemValue(Number(e.target.value))}
-              className="w-full accent-[#FF5A36]"
+              className="w-full h-2 bg-[#FFD8C2] rounded-lg cursor-pointer accent-[#FF5A36]"
             />
+            <div className="flex justify-between text-[11px] text-[#526A70] mt-1">
+              <span>{est.symbol}0</span>
+              <span>{est.symbol}250</span>
+              <span>{est.symbol}500+</span>
+            </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-semibold text-[#526A70] mb-1">
+            <div className="flex justify-between text-xs font-semibold text-[#526A70] mb-1.5">
               <span>Estimated weight (vacuum-packed)</span>
-              <span className="text-[#0F4C5C]">{weightKg.toFixed(1)} kg</span>
+              <span className="text-[#0F4C5C] font-bold">{weightKg.toFixed(1)} kg</span>
             </div>
             <input
               type="range"
@@ -113,8 +146,13 @@ export function PriceEstimator() {
               step={0.5}
               value={weightKg}
               onChange={(e) => setWeightKg(Number(e.target.value))}
-              className="w-full accent-[#FF5A36]"
+              className="w-full h-2 bg-[#FFD8C2] rounded-lg cursor-pointer accent-[#FF5A36]"
             />
+            <div className="flex justify-between text-[11px] text-[#526A70] mt-1">
+              <span>0.5 kg</span>
+              <span>5 kg</span>
+              <span>10 kg</span>
+            </div>
           </div>
 
           <label className="flex items-center gap-2 text-sm text-[#132A30] cursor-pointer">
@@ -124,24 +162,30 @@ export function PriceEstimator() {
               onChange={(e) => setIsGift(e.target.checked)}
               className="rounded accent-[#FF5A36] w-4 h-4"
             />
-            Personal gift (affects UK £39 / Canada CA$60 gift allowance)
+            Personal gift (applies gift duty allowance where available)
           </label>
         </div>
 
         <div className="bg-[#FFF1E8] rounded-2xl p-5 flex flex-col justify-between">
           <div className="space-y-2.5 text-sm">
-            {orderType !== "pickup" && (
+            {mode === "buy" && (
               <div className="flex justify-between">
                 <span className="text-[#526A70]">Items (at shop cost)</span>
                 <span className="font-medium">{formatMoney(est.itemValue, est.currency)}</span>
               </div>
             )}
-            <div className="flex justify-between">
-              <span className="text-[#526A70]">
-                {orderType === "pickup" ? "Doorstep pickup fee (flat)" : "Service fee (12%, min $8)"}
-              </span>
-              <span className="font-medium">{formatMoney(est.serviceFee, est.currency)}</span>
-            </div>
+            {est.serviceFee > 0 && (
+              <div className="flex justify-between">
+                <span className="text-[#526A70]">Shopping service fee (12%, min $8)</span>
+                <span className="font-medium">{formatMoney(est.serviceFee, est.currency)}</span>
+              </div>
+            )}
+            {est.pickupFee > 0 && (
+              <div className="flex justify-between">
+                <span className="text-[#526A70]">Home pickup fee (flat)</span>
+                <span className="font-medium">{formatMoney(est.pickupFee, est.currency)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span className="text-[#526A70]">International shipping ({weightKg} kg)</span>
               <span className="font-medium">{formatMoney(est.shippingFee, est.currency)}</span>

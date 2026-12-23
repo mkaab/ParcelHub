@@ -88,6 +88,7 @@ export interface PriceEstimate {
   symbol: string;
   itemValue: number;
   serviceFee: number;
+  pickupFee: number;
   shippingFee: number;
   dutiesEstimate: number;
   cardFxFee: number;
@@ -110,15 +111,17 @@ export function estimateLandedPrice(params: {
   const declaredValue = Math.max(0, params.itemValueLocal);
   const billableKg = Math.max(0.5, Math.ceil(params.weightKg * 2) / 2);
 
-  // Service fee: 12% min $8 USD (buy/both) or flat $6 USD (pickup-only)
+  // Service fee: 12% min $8 USD (buy/both); pickup fee: flat $6 USD (pickup/both)
   const minBuyFee = round2(8 * cfg.fxFromUsd);
-  const pickupFee = round2(6 * cfg.fxFromUsd);
+  const flatPickup = round2(6 * cfg.fxFromUsd);
   const serviceFee =
     params.orderType === "pickup"
-      ? pickupFee
+      ? 0
       : round2(Math.max(itemValue * 0.12, minBuyFee));
+  const pickupFee =
+    params.orderType === "buy" ? 0 : flatPickup;
 
-  // Shipping via Lahore consolidator + small handling margin
+  // Shipping via consolidator + small handling margin
   const extraKgs = Math.max(0, billableKg - 1);
   const shippingUsd = cfg.firstKgUsd + extraKgs * cfg.addlKgUsd;
   const shippingFee = round2(shippingUsd * cfg.fxFromUsd);
@@ -157,7 +160,7 @@ export function estimateLandedPrice(params: {
     }
   }
 
-  const subtotal = itemValue + serviceFee + shippingFee + dutiesEstimate;
+  const subtotal = itemValue + serviceFee + pickupFee + shippingFee + dutiesEstimate;
   const cardFxFee = round2(subtotal * 0.035 + 0.35 * cfg.fxFromUsd);
   const total = round2(subtotal + cardFxFee);
 
@@ -166,6 +169,7 @@ export function estimateLandedPrice(params: {
     symbol: cfg.symbol,
     itemValue,
     serviceFee,
+    pickupFee,
     shippingFee,
     dutiesEstimate,
     cardFxFee,
