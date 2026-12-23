@@ -42,7 +42,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
-        ParcelHub · Shipping from Pakistan to the UK, US, Canada, Ireland &amp; Australia · No logins required
+        ParcelHub · Currently shipping from Pakistan to the UK, US, Canada, Ireland &amp; Australia · No logins required
       </div>
     </footer>
   );

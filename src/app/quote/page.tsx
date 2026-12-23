@@ -28,7 +28,7 @@ export default async function QuotePage({
             <ArrowLeft className="w-3.5 h-3.5" /> Change destination
           </Link>
           <h1 className="font-display text-2xl sm:text-4xl font-semibold leading-tight">
-            Tell us what you need from Pakistan
+            Tell us what you need from home
           </h1>
           <p className="mt-2 text-sm sm:text-base text-white/80 max-w-2xl">
             Write a quick note or record a voice note in English, Urdu, or Roman Urdu. We’ll reply within 12 hours with one upfront landed quote.

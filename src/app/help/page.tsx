@@ -22,9 +22,9 @@ export default function HelpPage() {
           Pricing &amp; single upfront payment
         </div>
         <ul className="list-disc pl-5 text-sm text-[#132A30] space-y-2 leading-relaxed">
-          <li><strong>Buy it for me / Both:</strong> 12% service fee on item value (minimum USD $8), plus domestic delivery, international shipping at consolidator cost, estimated duties, and card/FX processing (~3.5%).</li>
-          <li><strong>Pickup-only:</strong> Flat USD $6 pickup fee instead of the 12% service fee, plus shipping, duties, and card/FX processing.</li>
-          <li><strong>Weight &amp; volumetric packing:</strong> Couriers bill by actual or volumetric weight (<code>L × W × H / 5000 cm</code>). We vacuum-pack soft clothes at our hub to keep parcels compact, build a small buffer into quotes, and absorb minor variances.</li>
+          <li><strong>Buy &amp; ship:</strong> 15% service fee on item value (minimum USD $12), plus domestic delivery, international air shipping, estimated duties, and card/FX processing (~3.5%).</li>
+          <li><strong>Home pickup:</strong> Flat USD $10 pickup fee (can be booked standalone or added to a shopping order), plus air shipping, duties, and card/FX processing.</li>
+          <li><strong>Weight limit (up to 10 kg):</strong> We ship via air express up to 10 kg per parcel (actual or volumetric weight: <code>L × W × H / 5000 cm</code>). Soft clothes are vacuum-packed to keep parcels compact. Sending more than 10 kg? Message us on WhatsApp for a custom quote.</li>
           <li><strong>Quotes stay valid for 48 hours.</strong> You pay once upfront by card.</li>
         </ul>
       </section>

@@ -72,7 +72,7 @@ Primary (headers, hero)	Teal #0F4C5C
 Secondary (sections)	Peach #FFD8C2
 Accent (buttons, key actions)	Coral #FF5A36
 Pricing
-Proposed starting point, to be tested: a service fee of 12% of item value with a minimum of USD 8, plus shipping at cost with a small handling margin. Pickup only orders pay a flat pickup fee, proposed at USD 6, instead of the service fee. Duties and card/FX processing (~3–4% on total checkout value, since Stripe charges on pass-through item and shipping amounts too) must be accounted for in the quote so small orders do not run negative. Confirm consolidator vs. express courier rates (e.g. SkyNet/booking agents vs. DHL/TCS) before fixing any price.
+Proposed starting point, to be tested: a service fee of 15% of item value with a minimum of USD 12, plus air courier shipping (capped at 10 kg per parcel for V1; over 10 kg quoted custom) with a 15–20% handling margin. Home pickups pay a flat USD 10 pickup fee (standalone or added to a shopping order). Duties and card/FX processing (~3–4% on total checkout value, since Stripe charges on pass-through item and shipping amounts too) must be accounted for in the quote so small orders do not run negative. Confirm consolidator vs. express courier rates (e.g. DHL, Leopards, PostEx, Pakistan Post) before fixing any price.
 Customs and destination rules
 • US: The USD 800 de minimis exemption was suspended in Aug 2025; every parcel requires customs entry, HTS codes, duties and carrier brokerage. Ship DDP (Delivered Duty Paid) to avoid border holds, and warn customers when fixed brokerage makes single low-value items uneconomical.
 • UK: Duty-free up to GBP 135 (scheduled for abolition by Oct 2028), with VAT rules applying; personal gifts under GBP 39 are duty- and VAT-free.

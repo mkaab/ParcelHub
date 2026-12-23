@@ -27,14 +27,14 @@ export default function HomePage() {
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08]">
-            Get anything from Pakistan,{" "}
+            Get anything from home,{" "}
             <span className="text-[#FFD8C2]">delivered to your door.</span>
           </h1>
           <p className="mt-5 text-base sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
-            We buy from Pakistani stores or pick up from family at home, check it with photos, pack it, and ship it straight to you.
+            We buy from local stores or pick up from family at home, check it with photos, pack it, and ship it straight to you.
           </p>
 
-          <div className="mt-9 max-w-4xl mx-auto text-left">
+          <div className="mt-9 max-w-5xl mx-auto text-left">
             <LandingStartCard />
           </div>
 

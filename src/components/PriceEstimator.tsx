@@ -95,7 +95,7 @@ export function PriceEstimator() {
                   onChange={(e) => setAddPickup(e.target.checked)}
                   className="rounded accent-[#FF5A36] w-4 h-4"
                 />
-                Also add a home pickup (+{formatMoney(6 * (est.currency === "GBP" ? 0.79 : est.currency === "CAD" ? 1.38 : est.currency === "EUR" ? 0.92 : est.currency === "AUD" ? 1.54 : 1), est.currency)})
+                Also add a home pickup (+{formatMoney(10 * (est.currency === "GBP" ? 0.79 : est.currency === "CAD" ? 1.38 : est.currency === "EUR" ? 0.92 : est.currency === "AUD" ? 1.54 : 1), est.currency)})
               </label>
             )}
           </div>
@@ -136,7 +136,7 @@ export function PriceEstimator() {
 
           <div>
             <div className="flex justify-between text-xs font-semibold text-[#526A70] mb-1.5">
-              <span>Estimated weight (vacuum-packed)</span>
+              <span>Estimated weight (up to 10 kg air courier)</span>
               <span className="text-[#0F4C5C] font-bold">{weightKg.toFixed(1)} kg</span>
             </div>
             <input
@@ -176,7 +176,7 @@ export function PriceEstimator() {
             )}
             {est.serviceFee > 0 && (
               <div className="flex justify-between">
-                <span className="text-[#526A70]">Shopping service fee (12%, min $8)</span>
+                <span className="text-[#526A70]">Shopping service fee (15%, min $12)</span>
                 <span className="font-medium">{formatMoney(est.serviceFee, est.currency)}</span>
               </div>
             )}

@@ -111,13 +111,13 @@ export function estimateLandedPrice(params: {
   const declaredValue = Math.max(0, params.itemValueLocal);
   const billableKg = Math.max(0.5, Math.ceil(params.weightKg * 2) / 2);
 
-  // Service fee: 12% min $8 USD (buy/both); pickup fee: flat $6 USD (pickup/both)
-  const minBuyFee = round2(8 * cfg.fxFromUsd);
-  const flatPickup = round2(6 * cfg.fxFromUsd);
+  // Service fee: 15% min $12 USD (buy/both); pickup fee: flat $10 USD (pickup/both)
+  const minBuyFee = round2(12 * cfg.fxFromUsd);
+  const flatPickup = round2(10 * cfg.fxFromUsd);
   const serviceFee =
     params.orderType === "pickup"
       ? 0
-      : round2(Math.max(itemValue * 0.12, minBuyFee));
+      : round2(Math.max(itemValue * 0.15, minBuyFee));
   const pickupFee =
     params.orderType === "buy" ? 0 : flatPickup;
 

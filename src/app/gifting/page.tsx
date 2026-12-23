@@ -10,10 +10,10 @@ export default function GiftingPage() {
             <Gift className="w-3.5 h-3.5" /> Eid · Weddings · Birthdays · Just because
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold leading-tight">
-            Send a piece of Pakistan to family abroad.
+            Send a piece of home to family abroad.
           </h1>
           <p className="mt-3 text-white/80 max-w-2xl">
-            Pick clothes, shoes, jewellery or home gifts from Pakistan, or send something straight from your family’s home. We remove price tags, print your note, and ship direct to their door.
+            Pick clothes, shoes, jewellery or home gifts from local stores, or send something straight from your family’s house. We remove price tags, print your note, and ship direct to their door.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">

@@ -4,9 +4,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "ParcelHub | Ship from Pakistan to UK, US, Canada, Ireland & Australia",
+  title: "ParcelHub | Get anything from home, delivered to your door",
   description:
-    "Tell us what you need from Pakistan: something to buy, something waiting at a relative's house, or both. We collect it, check it, pack it and ship it to the UK, US, Canada, Ireland and Australia.",
+    "Tell us what you need from home: something to buy, something waiting at a relative's house, or both. We collect it, check it, pack it and ship it to the UK, US, Canada, Ireland and Australia.",
 };
 
 export default function RootLayout({
