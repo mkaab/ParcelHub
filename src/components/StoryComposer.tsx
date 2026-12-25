@@ -18,8 +18,8 @@ import {
   CheckCircle2,
   MessageCircle,
 } from "lucide-react";
-import { detectRestrictedItems } from "@/lib/pricing";
-import type { Destination, OrderType } from "@/lib/types";
+import { CARRIER_CONFIG, detectRestrictedItems } from "@/lib/pricing";
+import type { CarrierTier, Destination, OrderType } from "@/lib/types";
 
 const STARTER_PROMPTS: {
   id: OrderType;
@@ -73,6 +73,8 @@ export function StoryComposer({
 }) {
   const [orderType, setOrderType] = useState<OrderType>("both");
   const [destination, setDestination] = useState<Destination>(defaultDestination);
+  const [carrier, setCarrier] = useState<CarrierTier>("leopards_ddp");
+  const [bundleItems, setBundleItems] = useState<boolean>(false);
   const [category] = useState<string>(defaultCategory);
   const [story, setStory] = useState("");
   const [linksText, setLinksText] = useState("");
@@ -189,6 +191,8 @@ export function StoryComposer({
       fd.append("order_type", orderType);
       fd.append("destination", DEST_LABELS[destination]);
       fd.append("category", category || "Not specified");
+      fd.append("preferred_carrier", CARRIER_CONFIG[carrier].name);
+      fd.append("bundle_items", bundleItems ? "Yes (14-day free hub bundling)" : "No");
       fd.append("story", story.trim() || "(Voice note / photo request)");
       fd.append("links", linksText.trim());
       fd.append("customer_name", customerName.trim());
@@ -477,6 +481,21 @@ export function StoryComposer({
 
         <div>
           <label className="block text-xs font-semibold text-[#526A70] mb-1">
+            Preferred carrier
+          </label>
+          <select
+            value={carrier}
+            onChange={(e) => setCarrier(e.target.value as CarrierTier)}
+            className="w-full rounded-xl border border-[#0F4C5C]/15 bg-[#FFFBF8] px-3 py-2 text-sm font-medium text-[#0F4C5C] focus:outline-none focus:border-[#0F4C5C]"
+          >
+            <option value="pakpost_ems">Pakistan Post EMS Plus (Budget-Fast, 2–5d)</option>
+            <option value="leopards_ddp">Leopards International (Balanced / DDP, 7–15d)</option>
+            <option value="dhl_express">DHL Express (Fastest, 2–4d)</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#526A70] mb-1">
             Your name
           </label>
           <input
@@ -568,8 +587,18 @@ export function StoryComposer({
         </div>
       )}
 
-      {/* Gift toggle */}
-      <div className="mt-4">
+      {/* Bundle & Gift toggles */}
+      <div className="mt-4 space-y-2.5">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#0F4C5C] cursor-pointer">
+          <input
+            type="checkbox"
+            checked={bundleItems}
+            onChange={(e) => setBundleItems(e.target.checked)}
+            className="w-4 h-4 rounded accent-[#FF5A36]"
+          />
+          Hold &amp; bundle items at our hub for up to 14 days free (cuts shipping &amp; customs cost)
+        </label>
+
         <label className="inline-flex items-center gap-2 text-sm font-medium text-[#0F4C5C] cursor-pointer">
           <input
             type="checkbox"

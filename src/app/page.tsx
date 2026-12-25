@@ -44,10 +44,10 @@ export default function HomePage() {
               <CheckCircle2 className="w-4 h-4 text-[#FFD8C2]" /> Human quote within 12 hours
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#FFD8C2]" /> Hub photo check before shipping
+              <CheckCircle2 className="w-4 h-4 text-[#FFD8C2]" /> 14-day free hub bundling
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#FFD8C2]" /> No accounts or logins
+              <CheckCircle2 className="w-4 h-4 text-[#FFD8C2]" /> Hub photo check before shipping
             </span>
           </div>
         </div>

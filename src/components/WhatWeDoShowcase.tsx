@@ -26,9 +26,9 @@ const FEATURES = [
   {
     id: "check",
     icon: PackageCheck,
-    badge: "Hub Photo Approval",
-    title: "Check, pack & ship",
-    desc: "We inspect every item at our hub, send photos to approve, vacuum-pack soft goods, and ship to you.",
+    badge: "Hub Check & Bundling",
+    title: "Check, bundle & ship",
+    desc: "We inspect items at our hub, hold & bundle multiple orders free for 14 days, send photos to approve, and ship via your chosen carrier.",
     cta: "See fees & hub rules",
     href: "/help",
   },

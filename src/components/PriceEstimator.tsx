@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Calculator, AlertTriangle } from "lucide-react";
-import { estimateLandedPrice, formatMoney } from "@/lib/pricing";
-import type { Destination, OrderType } from "@/lib/types";
+import { CARRIER_CONFIG, estimateLandedPrice, formatMoney } from "@/lib/pricing";
+import type { CarrierTier, Destination, OrderType } from "@/lib/types";
 
 export function PriceEstimator() {
   const [destination, setDestination] = useState<Destination>("UK");
+  const [carrier, setCarrier] = useState<CarrierTier>("leopards_ddp");
   const [mode, setMode] = useState<"pickup" | "buy">("buy");
   const [addPickup, setAddPickup] = useState<boolean>(false);
   const [itemValue, setItemValue] = useState<number>(50);
@@ -21,6 +22,7 @@ export function PriceEstimator() {
     itemValueLocal: itemValue,
     weightKg,
     isGift,
+    carrier,
   });
 
   return (
@@ -56,6 +58,36 @@ export function PriceEstimator() {
               <option value="IE">Ireland (EUR €)</option>
               <option value="AU">Australia (AUD A$)</option>
             </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-[#526A70] mb-1.5">
+              Preferred carrier
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(Object.keys(CARRIER_CONFIG) as CarrierTier[]).map((key) => {
+                const c = CARRIER_CONFIG[key];
+                const active = carrier === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setCarrier(key)}
+                    className={`text-left p-2.5 rounded-xl border transition-colors ${
+                      active
+                        ? "bg-[#0F4C5C] text-white border-[#0F4C5C]"
+                        : "bg-[#FFFBF8] text-[#132A30] border-[#0F4C5C]/15 hover:border-[#0F4C5C]/35"
+                    }`}
+                  >
+                    <div className="text-xs font-bold leading-tight">{c.name.replace("Pakistan Post ", "Pak Post ")}</div>
+                    <div className={`text-[10px] mt-0.5 ${active ? "text-[#FFD8C2]" : "text-[#526A70]"}`}>
+                      {c.speed}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[11px] text-[#526A70] mt-1">{CARRIER_CONFIG[carrier].note}</p>
           </div>
 
           <div>
@@ -187,7 +219,9 @@ export function PriceEstimator() {
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-[#526A70]">International shipping ({weightKg} kg)</span>
+              <span className="text-[#526A70]">
+                {CARRIER_CONFIG[carrier].name} ({weightKg} kg)
+              </span>
               <span className="font-medium">{formatMoney(est.shippingFee, est.currency)}</span>
             </div>
             <div className="flex justify-between">

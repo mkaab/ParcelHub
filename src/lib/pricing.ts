@@ -1,4 +1,37 @@
-import type { Currency, Destination, OrderType } from "./types";
+import type { CarrierTier, Currency, Destination, OrderType } from "./types";
+
+export const CARRIER_CONFIG: Record<
+  CarrierTier,
+  {
+    name: string;
+    badge: string;
+    speed: string;
+    multiplier: number;
+    note: string;
+  }
+> = {
+  pakpost_ems: {
+    name: "Pakistan Post EMS Plus",
+    badge: "Budget-Fast",
+    speed: "2–5 working days",
+    multiplier: 0.85,
+    note: "Most affordable fast option (uses FedEx/UPS international network).",
+  },
+  leopards_ddp: {
+    name: "Leopards International",
+    badge: "Balanced · DDP",
+    speed: "7–15 working days",
+    multiplier: 1.0,
+    note: "Duty-paid (DDP) lanes available for smoother customs clearance.",
+  },
+  dhl_express: {
+    name: "DHL Express",
+    badge: "Fastest",
+    speed: "2–4 working days",
+    multiplier: 1.45,
+    note: "Fastest door-to-door express with full real-time tracking & in-house brokerage.",
+  },
+};
 
 export const DESTINATION_CONFIG: Record<
   Destination,
@@ -50,7 +83,7 @@ export const DESTINATION_CONFIG: Record<
     firstKgUsd: 24,
     addlKgUsd: 8.5,
     customsNote:
-      "Duty-free up to €150 (23% Irish VAT applies on imports); personal gifts under €45 are duty- and VAT-free.",
+      "Duty-free up to €150, but 23% Irish VAT applies on all non-EU imports (gifts under €45 exempt). Without IOSS/DDP, An Post collects VAT + a clearance fee on delivery.",
   },
   AU: {
     name: "Australia",
@@ -60,7 +93,7 @@ export const DESTINATION_CONFIG: Record<
     firstKgUsd: 28,
     addlKgUsd: 10.5,
     customsNote:
-      "Duty-free up to A$1,000 for most personal parcels (10% GST rules may apply).",
+      "Duty-free up to A$1,000 for most personal parcels. Strict DAFF biosecurity applies: no wooden handicrafts, spices, seeds, or plant/animal materials.",
   },
 };
 
@@ -70,6 +103,7 @@ const RESTRICTED_KEYWORDS: { pattern: RegExp; label: string }[] = [
   { pattern: /\b(battery|batteries|power ?bank|lithium|vape)\b/i, label: "Batteries / Electronics" },
   { pattern: /\b(mithai|sweets|achaar|achar|pickle|homemade food|biryani|meat|nihari|halwa|food)\b/i, label: "Food / Perishables" },
   { pattern: /\b(cash|currency|gold bar|bullion|passport|cnic)\b/i, label: "Cash / Restricted valuables" },
+  { pattern: /\b(spice|spices|masala|seed|seeds|wood|wooden|herbs|dried plant)\b/i, label: "Biosecurity items (strictly screened in Australia)" },
 ];
 
 export function detectRestrictedItems(text: string): string[] {
@@ -103,8 +137,10 @@ export function estimateLandedPrice(params: {
   itemValueLocal: number;
   weightKg: number;
   isGift?: boolean;
+  carrier?: CarrierTier;
 }): PriceEstimate {
   const cfg = DESTINATION_CONFIG[params.destination];
+  const carrierCfg = CARRIER_CONFIG[params.carrier || "leopards_ddp"];
   const round2 = (n: number) => Math.round(n * 100) / 100;
 
   const itemValue = params.orderType === "pickup" ? 0 : Math.max(0, params.itemValueLocal);
@@ -121,9 +157,9 @@ export function estimateLandedPrice(params: {
   const pickupFee =
     params.orderType === "buy" ? 0 : flatPickup;
 
-  // Shipping via consolidator + small handling margin
+  // Shipping via selected carrier tier + handling margin
   const extraKgs = Math.max(0, billableKg - 1);
-  const shippingUsd = cfg.firstKgUsd + extraKgs * cfg.addlKgUsd;
+  const shippingUsd = (cfg.firstKgUsd + extraKgs * cfg.addlKgUsd) * carrierCfg.multiplier;
   const shippingFee = round2(shippingUsd * cfg.fxFromUsd);
 
   // Duties & taxes estimate

@@ -1,6 +1,7 @@
 export type OrderType = "pickup" | "buy" | "both";
 export type Destination = "UK" | "US" | "CA" | "IE" | "AU";
 export type Currency = "GBP" | "USD" | "CAD" | "EUR" | "AUD";
+export type CarrierTier = "pakpost_ems" | "leopards_ddp" | "dhl_express";
 
 export type OrderStatus =
   | "submitted"

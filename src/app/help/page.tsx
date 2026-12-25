@@ -24,6 +24,7 @@ export default function HelpPage() {
         <ul className="list-disc pl-5 text-sm text-[#132A30] space-y-2 leading-relaxed">
           <li><strong>Buy &amp; ship:</strong> 15% service fee on item value (minimum USD $12), plus domestic delivery, international air shipping, estimated duties, and card/FX processing (~3.5%).</li>
           <li><strong>Home pickup:</strong> Flat USD $10 pickup fee (can be booked standalone or added to a shopping order), plus air shipping, duties, and card/FX processing.</li>
+          <li><strong>14-day free hub bundling:</strong> Buying from multiple shops or combining a home pickup? We hold your items free at our hub for up to 14 days and pack them together to cut shipping and fixed customs brokerage by up to 50–70%.</li>
           <li><strong>Weight limit (up to 10 kg):</strong> We ship via air express up to 10 kg per parcel (actual or volumetric weight: <code>L × W × H / 5000 cm</code>). Soft clothes are vacuum-packed to keep parcels compact. Sending more than 10 kg? Message us on WhatsApp for a custom quote.</li>
           <li><strong>Quotes stay valid for 48 hours.</strong> You pay once upfront by card.</li>
         </ul>
@@ -57,13 +58,13 @@ export default function HelpPage() {
           <div className="p-4 rounded-xl bg-[#FFF1E8]">
             <div className="font-bold text-[#0F4C5C]">Ireland</div>
             <p className="text-[#132A30] mt-1.5 leading-relaxed">
-              Duty-free up to €150 (23% Irish VAT applies on imports). Personal gifts under €45 are duty- and VAT-free.
+              Duty-free up to €150, but <strong>23% Irish VAT</strong> applies on all non-EU imports (gifts under €45 exempt). Without IOSS/DDP, An Post charges VAT plus a clearance fee on delivery.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-[#FFF1E8]">
             <div className="font-bold text-[#0F4C5C]">Australia</div>
             <p className="text-[#132A30] mt-1.5 leading-relaxed">
-              Duty-free up to A$1,000 for most personal parcels (standard 10% GST rules may apply).
+              Duty-free up to <strong>A$1,000</strong> for most personal parcels. <strong>Strict DAFF biosecurity applies:</strong> no wooden handicrafts, spices, seeds, or plant/animal items.
             </p>
           </div>
         </div>
